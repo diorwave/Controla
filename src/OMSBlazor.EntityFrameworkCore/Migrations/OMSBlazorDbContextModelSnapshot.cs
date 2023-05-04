@@ -20,6 +20,27 @@ namespace OMSBlazor.Migrations
                 .HasAnnotation("_Abp_DatabaseProvider", EfCoreDatabaseProvider.Sqlite)
                 .HasAnnotation("ProductVersion", "7.0.1");
 
+            modelBuilder.Entity("OMSBlazor.HostModels.CustomerDemographics", b =>
+                {
+                    b.Property<int>("CustomerTypeId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("CustomerDescription")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("CustomerTypeId");
+
+                    b.ToTable("CustomerDemographics", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            CustomerTypeId = 1,
+                            CustomerDescription = "Lorem ipsum"
+                        });
+                });
+
             modelBuilder.Entity("Volo.Abp.BackgroundJobs.BackgroundJobRecord", b =>
                 {
                     b.Property<Guid>("Id")

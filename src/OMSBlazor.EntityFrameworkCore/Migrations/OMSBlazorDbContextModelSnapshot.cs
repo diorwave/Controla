@@ -41,6 +41,322 @@ namespace OMSBlazor.Migrations
                         });
                 });
 
+            modelBuilder.Entity("OMSBlazor.Northwind.OrderAggregate.Category", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("CategoryId");
+
+                    b.Property<string>("CategoryName")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Picture")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Categories");
+                });
+
+            modelBuilder.Entity("OMSBlazor.Northwind.OrderAggregate.Customer", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("CustomerId");
+
+                    b.Property<string>("Address")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("City")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("CompanyName")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ContactName")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ContactTitle")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Country")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Fax")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Phone")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("PostalCode")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Region")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Customers");
+                });
+
+            modelBuilder.Entity("OMSBlazor.Northwind.OrderAggregate.Employee", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("EmployeeId");
+
+                    b.Property<string>("Address")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("BirthDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("City")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Country")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Extension")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("FirstName")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("HireDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("HomePhone")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("LastName")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Notes")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("PhotoPath")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("PostalCode")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Region")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("ReportsTo")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Title")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("TitleOfCoursery")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Employees");
+                });
+
+            modelBuilder.Entity("OMSBlazor.Northwind.OrderAggregate.Order", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("OrderId");
+
+                    b.Property<string>("CustomerId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("EmployeeId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("OrderDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("RequiredDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ShipAddress")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ShipCity")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ShipCountry")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ShipName")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ShipPostalCode")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ShipRegion")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Orders");
+                });
+
+            modelBuilder.Entity("OMSBlazor.Northwind.OrderAggregate.OrderDetail", b =>
+                {
+                    b.Property<int>("OrderId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<float>("Discount")
+                        .HasColumnType("REAL");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<double>("UnitPrice")
+                        .HasColumnType("REAL");
+
+                    b.HasKey("OrderId", "ProductId");
+
+                    b.ToTable("OrderDetails");
+                });
+
+            modelBuilder.Entity("OMSBlazor.Northwind.OrderAggregate.Product", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("ProductId");
+
+                    b.Property<int>("CategoryId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Discontinued")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("ProductName")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("QuantityPerUnit")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("ReorderLevel")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<double>("UnitPrice")
+                        .HasColumnType("REAL");
+
+                    b.Property<int>("UnitsInStock")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("UnitsOnOrder")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Products");
+                });
+
+            modelBuilder.Entity("OMSBlazor.Northwind.Stastics.CustomersByCountry", b =>
+                {
+                    b.Property<string>("CountryName")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("CustomersCount")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("CountryName");
+
+                    b.ToTable("CustomersByCountries");
+                });
+
+            modelBuilder.Entity("OMSBlazor.Northwind.Stastics.OrdersByCountry", b =>
+                {
+                    b.Property<string>("CountryName")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("OrdersCount")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("CountryName");
+
+                    b.ToTable("OrdersByCountries");
+                });
+
+            modelBuilder.Entity("OMSBlazor.Northwind.Stastics.ProductsByCategory", b =>
+                {
+                    b.Property<string>("CategoryName")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("ProductsCount")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("CategoryName");
+
+                    b.ToTable("ProductsByCategories");
+                });
+
+            modelBuilder.Entity("OMSBlazor.Northwind.Stastics.PurchasesByCustomer", b =>
+                {
+                    b.Property<string>("CompanyName")
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal>("Purchases")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("CompanyName");
+
+                    b.ToTable("PurchasesByCustomers");
+                });
+
+            modelBuilder.Entity("OMSBlazor.Northwind.Stastics.SalesByCategory", b =>
+                {
+                    b.Property<string>("CategoryName")
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal>("Sales")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("CategoryName");
+
+                    b.ToTable("SalesByCategories");
+                });
+
+            modelBuilder.Entity("OMSBlazor.Northwind.Stastics.SalesByCountry", b =>
+                {
+                    b.Property<string>("CountryName")
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal>("Sales")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("CountryName");
+
+                    b.ToTable("SalesByCountries");
+                });
+
+            modelBuilder.Entity("OMSBlazor.Northwind.Stastics.SalesByEmployee", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<decimal>("Sales")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("ID");
+
+                    b.ToTable("SalesByEmployees");
+                });
+
             modelBuilder.Entity("Volo.Abp.BackgroundJobs.BackgroundJobRecord", b =>
                 {
                     b.Property<Guid>("Id")
@@ -665,6 +981,15 @@ namespace OMSBlazor.Migrations
                     b.ToTable("AbpTenantConnectionStrings", (string)null);
                 });
 
+            modelBuilder.Entity("OMSBlazor.Northwind.OrderAggregate.OrderDetail", b =>
+                {
+                    b.HasOne("OMSBlazor.Northwind.OrderAggregate.Order", null)
+                        .WithMany("OrderDetails")
+                        .HasForeignKey("OrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Volo.Abp.OpenIddict.Authorizations.OpenIddictAuthorization", b =>
                 {
                     b.HasOne("Volo.Abp.OpenIddict.Applications.OpenIddictApplication", null)
@@ -690,6 +1015,11 @@ namespace OMSBlazor.Migrations
                         .HasForeignKey("TenantId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("OMSBlazor.Northwind.OrderAggregate.Order", b =>
+                {
+                    b.Navigation("OrderDetails");
                 });
 
             modelBuilder.Entity("Volo.Abp.TenantManagement.Tenant", b =>
